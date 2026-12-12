@@ -1,0 +1,27 @@
+[package]
+name = "st-plugins"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+st-core.workspace = true
+tokio.workspace = true
+futures.workspace = true
+async-stream.workspace = true
+axum.workspace = true
+http.workspace = true
+bytes.workspace = true
+reqwest.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+url.workspace = true
+regex.workspace = true
+once_cell.workspace = true
+uuid.workspace = true
+dashmap.workspace = true
+parking_lot.workspace = true
+chrono.workspace = true
+dirs.workspace = true
+jsonschema.workspace = true
+tracing.workspace = true
+anyhow.workspace = true

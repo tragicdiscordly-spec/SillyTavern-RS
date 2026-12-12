@@ -1,0 +1,29 @@
+[package]
+name = "st-tools"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+st-core.workspace = true
+tokio.workspace = true
+axum.workspace = true
+http.workspace = true
+bytes.workspace = true
+reqwest.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+url.workspace = true
+regex.workspace = true
+once_cell.workspace = true
+base64.workspace = true
+uuid.workspace = true
+dashmap.workspace = true
+parking_lot.workspace = true
+flate2.workspace = true
+tiktoken-rs.workspace = true
+tokenizers.workspace = true
+tract-onnx.workspace = true
+image.workspace = true
+jsonwebtoken.workspace = true
+tracing.workspace = true
+anyhow.workspace = true
