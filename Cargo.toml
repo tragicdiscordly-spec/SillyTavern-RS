@@ -1,0 +1,102 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/st-core",
+    "crates/st-storage",
+    "crates/st-tools",
+    "crates/st-backends",
+    "crates/st-plugins",
+    "crates/st-server",
+]
+exclude = ["crates/st-wasm"]
+
+[workspace.package]
+version = "1.19.0"
+edition = "2024"
+
+[workspace.dependencies]
+# Async runtime & web
+tokio = { version = "1", features = ["full"] }
+tokio-util = { version = "0.7", features = ["io", "rt"] }
+futures = "0.3"
+futures-util = "0.3"
+async-stream = "0.3"
+axum = { version = "0.8", features = ["multipart", "macros", "ws"] }
+tower = { version = "0.5", features = ["util", "timeout"] }
+tower-http = { version = "0.6", features = ["fs", "cors", "compression-full", "trace", "set-header", "limit"] }
+hyper = { version = "1", features = ["full"] }
+http = "1"
+bytes = "1"
+
+# HTTP client
+reqwest = { version = "0.12", default-features = false, features = ["json", "stream", "multipart", "gzip", "brotli", "deflate", "socks", "rustls-tls"] }
+
+# Serialization & config
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+serde_yaml = "0.9"
+serde_urlencoded = "0.7"
+clap = { version = "4", features = ["derive"] }
+url = "2"
+urlencoding = "2"
+regex = "1"
+once_cell = "1"
+
+# Crypto, hashing, encoding
+sha1 = "0.10"
+sha2 = "0.10"
+sha3 = "0.10"
+hmac = "0.12"
+scrypt = "0.11"
+base64 = "0.22"
+hex = "0.4"
+rand = "0.8"
+uuid = { version = "1", features = ["v4"] }
+unicode-normalization = "0.1"
+crc32fast = "1"
+jsonwebtoken = "9"
+
+# Filesystem, concurrency, time, archives, images
+dashmap = "6"
+parking_lot = "0.12"
+rayon = "1.10"
+chrono = { version = "0.4", features = ["serde"] }
+walkdir = "2"
+zip = { version = "2", default-features = false, features = ["deflate"] }
+flate2 = "1"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "gif", "webp", "bmp", "tiff"] }
+mime_guess = "2"
+ipnet = "2"
+hostname = "0.4"
+dirs = "6"
+open = "5"
+html-escape = "0.2"
+
+# Tokenizers, local ONNX ML & schema validation
+tiktoken-rs = "0.6"
+tokenizers = { version = "0.21", default-features = false, features = ["onig", "esaxx_fast"] }
+tract-onnx = "0.21"
+jsonschema = { version = "0.26", default-features = false }
+tokio-rustls = "0.26"
+rustls = { version = "0.23", default-features = false, features = ["aws-lc-rs", "std", "tls12"] }
+rustls-pemfile = "2"
+hyper-util = { version = "0.1", features = ["tokio", "server-auto", "http1", "http2"] }
+
+# Logging & errors
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
+thiserror = "2"
+anyhow = "1"
+
+# Internal crates
+st-core = { path = "crates/st-core" }
+st-storage = { path = "crates/st-storage" }
+st-tools = { path = "crates/st-tools" }
+st-backends = { path = "crates/st-backends" }
+st-plugins = { path = "crates/st-plugins" }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = false
